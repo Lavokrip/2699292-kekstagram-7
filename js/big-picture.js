@@ -13,7 +13,7 @@ let shownCommentsCount = 0;
 
 const onEscKeydown = (evt) => {
   if (evt.key === 'Escape') {
-    closeBigPicture();
+    onCloseBigPictureClick();
   }
 };
 
@@ -47,7 +47,7 @@ const updateCommentsLoader = () => {
   commentsLoader.classList.toggle('hidden', shownCommentsCount >= currentComments.length);
 };
 
-const renderCommentsPortion = () => {
+const onCommentsLoaderClick  = () => {
   const commentsPortion = currentComments.slice(shownCommentsCount, shownCommentsCount + COMMENTS_PORTION);
   const fragment = document.createDocumentFragment();
 
@@ -72,20 +72,20 @@ const openBigPicture = (photo) => {
   shownCommentsCount = 0;
   commentsList.replaceChildren();
 
-  renderCommentsPortion();
+  onCommentsLoaderClick ();
 
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onEscKeydown);
 };
 
-function closeBigPicture() {
+function onCloseBigPictureClick() {
   bigPicture.classList.add('hidden');
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onEscKeydown);
 }
 
-commentsLoader.addEventListener('click', renderCommentsPortion);
-closeButton.addEventListener('click', closeBigPicture);
+commentsLoader.addEventListener('click', onCommentsLoaderClick);
+closeButton.addEventListener('click', onCloseBigPictureClick);
 
 export { openBigPicture };
